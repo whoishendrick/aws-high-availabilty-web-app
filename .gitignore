@@ -1,0 +1,21 @@
+# Credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+credentials
+.aws/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+override.tf
+override.tf.json
+
+# Local files
+.DS_Store
+Thumbs.db
