@@ -157,3 +157,29 @@ The public and private subnets use separate route tables.
 Only public subnets have a direct route to the Internet Gateway.
 Private subnets retain internal VPC connectivity without
 direct internet routing.
+
+## Security Group Design
+
+### ALB Security Group
+Name: clouddesk-alb-sg
+
+Inbound:
+- HTTP (TCP 80) from 0.0.0.0/0
+
+Purpose:
+Allows public web traffic to reach the Application Load Balancer.
+
+### Application Security Group
+Name: clouddesk-app-sg
+
+Inbound:
+- HTTP (TCP 80) from clouddesk-alb-sg
+
+Purpose:
+Restricts application server access to traffic originating
+from the Application Load Balancer security group.
+
+### Security Decisions
+- Application servers will not accept direct public HTTP traffic.
+- SSH access will not be exposed to the internet.
+- Security group rules follow the principle of least privilege.
