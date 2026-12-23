@@ -105,3 +105,55 @@ for public subnets and disabled for private subnets.
 
 Four subnets created. Route table configuration
 and Internet Gateway routing are pending.
+
+
+## Internet Gateway and Route Tables
+
+### Internet Gateway
+
+Name: clouddesk-project-igw
+
+Attached VPC: clouddesk-project-vpc
+
+Purpose:
+Provides internet connectivity to resources in public
+subnets through appropriate routing and security controls.
+
+### Public Route Table
+
+Name: clouddesk-public-rt
+
+Routes:
+
+| Destination | Target |
+|---|---|
+| 10.0.0.0/16 | local |
+| 0.0.0.0/0 | Internet Gateway |
+
+Associated Subnets:
+- clouddesk-public-subnet-a
+- clouddesk-public-subnet-b
+
+### Private Route Table
+
+Name: clouddesk-private-rt
+
+Routes:
+
+| Destination | Target |
+|---|---|
+| 10.0.0.0/16 | local |
+
+Associated Subnets:
+- clouddesk-private-subnet-a
+- clouddesk-private-subnet-b
+
+No NAT Gateway has been deployed.
+
+### Design Decision
+
+The public and private subnets use separate route tables.
+
+Only public subnets have a direct route to the Internet Gateway.
+Private subnets retain internal VPC connectivity without
+direct internet routing.
