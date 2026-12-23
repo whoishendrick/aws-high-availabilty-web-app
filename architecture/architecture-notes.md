@@ -66,3 +66,42 @@ and separation of public-facing and private resources.
 
 Public and private route tables will be configured
 separately.
+
+## Subnet Implementation
+
+VPC: clouddesk-project-vpc
+
+Region: us-east-1
+
+### Public Subnets
+
+| Name | CIDR | Availability Zone |
+|---|---|---|
+| clouddesk-public-subnet-a | 10.0.1.0/24 | us-east-1a |
+| clouddesk-public-subnet-b | 10.0.2.0/24 | us-east-1b |
+
+### Private Subnets
+
+| Name | CIDR | Availability Zone |
+|---|---|---|
+| clouddesk-private-subnet-a | 10.0.11.0/24 | us-east-1a |
+| clouddesk-private-subnet-b | 10.0.12.0/24 | us-east-1b |
+
+### Design Decisions
+
+Two Availability Zones are used to support
+application availability across separate zones.
+
+Public subnets are reserved for internet-facing
+infrastructure such as the Application Load Balancer.
+
+Private subnets are reserved for application
+compute resources.
+
+Automatic public IPv4 assignment is enabled
+for public subnets and disabled for private subnets.
+
+### Status
+
+Four subnets created. Route table configuration
+and Internet Gateway routing are pending.
