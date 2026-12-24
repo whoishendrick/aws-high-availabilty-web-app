@@ -183,3 +183,18 @@ from the Application Load Balancer security group.
 - Application servers will not accept direct public HTTP traffic.
 - SSH access will not be exposed to the internet.
 - Security group rules follow the principle of least privilege.
+
+## EC2 IAM Role
+
+Role name: clouddesk-ec2-ssm-role
+
+Attached policy:
+- AmazonSSMManagedInstanceCore
+
+Purpose:
+Allows EC2 instances to communicate with AWS Systems Manager.
+
+Security decisions:
+- No long-term AWS access keys stored on EC2.
+- Use IAM roles for temporary credentials.
+- Avoid exposing SSH port 22 to the internet.
